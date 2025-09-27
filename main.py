@@ -15,7 +15,7 @@ from typing import Dict, List, Optional, Any
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field
 
 # Configure logging
 logging.basicConfig(
@@ -169,7 +169,7 @@ ICP_OPTIONS = {
 
 # Pydantic Models
 class UserRegistration(BaseModel):
-    email: EmailStr
+    email: str
     google_id: Optional[str] = None
     name: str
     company: Optional[str] = None
