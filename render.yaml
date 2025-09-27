@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: content-x-studio
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python simple_main.py
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    disk:
+      name: content-x-studio-disk
+      mountPath: /app/data
+      sizeGB: 1
